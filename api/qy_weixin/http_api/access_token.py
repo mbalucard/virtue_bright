@@ -3,7 +3,7 @@ access_token接口
     - 获取access_token
 """
 
-from httpx import request, AsyncClient
+from httpx2 import request, AsyncClient
 from configs.api_configes import qy_env
 from configs.server import RedisServer
 from redis import Redis

@@ -3,7 +3,7 @@
     - 订单预付查询: order_prepay_query
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

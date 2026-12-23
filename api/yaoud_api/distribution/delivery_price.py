@@ -10,7 +10,7 @@
     - 配送价格组-商品调价单-按商品明细: ds_delivery_adjust_goods
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

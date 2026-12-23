@@ -6,7 +6,7 @@
     - 获取门店信息-ehr下拉检索用: get_mi_page
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

@@ -4,7 +4,7 @@
     - 自定义表单分类-下拉检索用: custom_form_class
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

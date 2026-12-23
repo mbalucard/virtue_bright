@@ -1,4 +1,4 @@
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from api.yaoud_api.aes_tool import aes_cfb_encrypt_base64
 from configs.api_configes import yaoud_env
 

@@ -4,7 +4,7 @@
     - 会员注销列表: member_cancel_list
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional
 
 from configs.api_configes import yaoud_env

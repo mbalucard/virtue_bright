@@ -3,7 +3,7 @@
     - 会员资产设置-储值金规则: reserve_fund_rules
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional
 
 from configs.api_configes import yaoud_env

@@ -4,7 +4,7 @@
     - 供应商发票登记-详情: supplier_invoice_register_detail
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

@@ -3,7 +3,7 @@
     - 门店开票单列表: store_invoice_page
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

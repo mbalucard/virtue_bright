@@ -3,7 +3,7 @@
     - 其他类别字典-下拉检索用: other_list
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

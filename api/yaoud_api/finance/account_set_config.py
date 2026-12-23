@@ -3,7 +3,7 @@
     - 帐套管理列表: account_set_config_page
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

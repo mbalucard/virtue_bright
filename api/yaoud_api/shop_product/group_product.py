@@ -4,7 +4,7 @@
     - 零售价格组-组合商品管理-详情: group_product_detail
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

@@ -3,7 +3,7 @@
     - 零售价格组-调价记录-审批信息详情: price_record_adjust_audit
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

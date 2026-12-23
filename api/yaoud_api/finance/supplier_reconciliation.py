@@ -3,7 +3,7 @@
     - 供应商对账单列表: supplier_reconciliation_page
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

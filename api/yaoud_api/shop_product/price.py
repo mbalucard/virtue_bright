@@ -11,7 +11,7 @@
     - 零售价格组-商品调价单: price_prodct_record_list
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

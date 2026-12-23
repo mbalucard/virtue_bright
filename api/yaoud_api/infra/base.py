@@ -4,7 +4,7 @@
     - 生产范围树-下拉检索用: production_scope_tree
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

@@ -4,7 +4,7 @@
     - 缺货登记-按商品: stockout_registration_goods_list
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

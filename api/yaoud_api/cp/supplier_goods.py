@@ -3,7 +3,7 @@
     - 供应商商品列表: supplier_goods_list
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

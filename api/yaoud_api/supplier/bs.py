@@ -14,7 +14,7 @@
     - 合作商分类树: partner_class_tree
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

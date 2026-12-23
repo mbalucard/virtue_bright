@@ -4,7 +4,7 @@
     - 解散空间 space_dismiss
 """
 from configs.api_configes import qy_env
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional
 
 base_url = f"{qy_env['base_url']}/wedrive"

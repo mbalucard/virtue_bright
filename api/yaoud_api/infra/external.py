@@ -4,7 +4,7 @@
     - 按角色获取人员信息-下拉检索用: get_employee_list_by_post
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

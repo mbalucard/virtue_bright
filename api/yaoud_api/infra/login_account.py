@@ -4,7 +4,7 @@
     - 获取可切换租户及企业列表: home_page
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env

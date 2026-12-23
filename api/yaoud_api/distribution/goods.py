@@ -5,7 +5,7 @@
     - 退仓单-单据明细: return_to_warehouse_detail
 """
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from typing import Optional, List
 
 from configs.api_configes import yaoud_env
