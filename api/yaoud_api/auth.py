@@ -1,7 +1,8 @@
 from httpx2 import AsyncClient
 from api.yaoud_api.aes_tool import aes_cfb_encrypt_base64
 from configs.api_configes import yaoud_env
-
+from typing import Optional
+import json
 
 base_url = f"{yaoud_env['url']}/auth"
 
@@ -57,18 +58,79 @@ async def get_authorization(username: str, password: str) -> dict:
     """
 
     response = await log_in(username, password)
-    authorization = response["token_type"]+" "+response["access_token"]
-    current_status = {
-        "tenantId": response["tenantId"],
-        "enterpriseId": response["enterpriseId"],
-        "organId": response["organId"],
-        "organType": response["organType"],
-        "user_id": response["user_id"]
+    # 登录失败
+    if response.get('code'):
+        result = {
+            "auth": None,
+            "currentStatus": None,
+            "resource": None,
+            "employee": None,
+            "message": response.get('msg')
+        }
+        return result
+    # 登录成功
+    authorization = response.get("token_type")+" "+response.get("access_token")
+    auth = {
+        "authorization": authorization,
+        "expires_in": response.get("expires_in"),
     }
-    resource = {"organIds": response["organIds"],
-                "tenantIds": response["tenantIds"],
-                "enterpriseIds": response["enterpriseIds"]}
-    return {"authorization": authorization, "currentStatus": current_status, "resource": resource}
+    # 当前状态
+    current_status = {
+        "tenantId": response.get("tenantId"),  # 租户ID
+        "enterpriseId": response.get("enterpriseId"),  # 企业ID
+        "organId": response.get("organId"),  # 机构ID
+        "organType": response.get("organType"),  # 机构类型
+        "systemId": response.get("systemId"),  # 模块ID
+        "currentPath": response.get("systemPath"),  # 模块路径
+        "user_id": response.get("user_id"),
+        "username": response.get("username"),
+        "is_admin": response.get("tenantAdmin")  # 是否为租户管理员
+    }
+    # 资源信息
+    resource = {"organIds": response.get("organIds", []),  # 机构ID列表
+                "tenantIds": response.get("tenantIds", []),  # 租户ID列表
+                "systemIds": response.get("systemIds", []),  # 模块ID列表
+                "enterpriseIds": response.get("enterpriseIds", [])}  # 企业ID列表
+    # 员工信息
+    if response.get("employee"):
+        employee_data = json.loads(response.get("employee"))
+        employee = {
+            "id": employee_data["id"],
+            "code": employee_data["code"],
+            "name": employee_data["name"],
+            "yaoudAccount": employee_data["yaoudAccount"],
+            "status": employee_data["status"],
+        }
+    else:
+        employee = None
+
+    result = {
+        "auth": auth,
+        "currentStatus": current_status,
+        "resource": resource,
+        "employee": employee
+    }
+    return result
+
+
+async def logout(authorization: str, tenant_id: Optional[int] = None):
+    """
+    退出登录
+    Args:
+        authorization (str): 认证信息
+        tenant_id (int, None): 租户ID. Defaults to None.
+    Returns:
+        dict: 退出登录结果
+    """
+    url = f"{base_url}/token/logout"
+    headers = {
+        "Authorization": authorization,
+        "client-tom": "Y",
+        "tenant-id": str(tenant_id) if tenant_id else "",
+    }
+    async with AsyncClient() as client:
+        response = await client.delete(url, headers=headers, timeout=TTL)
+    return response.json()
 
 
 if __name__ == "__main__":

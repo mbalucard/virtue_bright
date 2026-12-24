@@ -14,12 +14,14 @@ class DockerPostgreSQL:
     database = os.getenv('DockerPostgreSQLDatabase')
 
 
-class RedisServer:
-    Host = os.getenv('RedisHost')
-    Port = os.getenv('RedisPort')
-    Password = os.getenv('RedisPassword')
-    DB = os.getenv('RedisDB')
-    TTL = os.getenv('RedisTTL')
+class ConfigRedis:
+    """配置Redis"""
+    HOST = os.getenv("REDIS_HOST", "localhost")
+    PORT = os.getenv("REDIS_PORT", 6379)
+    PASSWORD = os.getenv("REDIS_PASSWORD", None)
+    DB = os.getenv("REDIS_DB", 0)
+    TIMEOUT = os.getenv("SESSION_TIMEOUT", 300)  # 会话过期时间
+    TTL = os.getenv("REDIS_TTL", 3600)  # 会话超时时间
 
 
 if __name__ == '__main__':

@@ -5,13 +5,13 @@ access_token接口
 
 from httpx2 import request, AsyncClient
 from configs.api_configes import qy_env
-from configs.server import RedisServer
+from configs.server import ConfigRedis
 from redis import Redis
 
 
 def get_access_token():
     """获取企业微信access_token"""
-    r = Redis(host=RedisServer.Host, port=RedisServer.Port, db=RedisServer.DB,password=RedisServer.Password,decode_responses=True)
+    r = Redis(host=ConfigRedis.HOST, port=ConfigRedis.PORT, db=ConfigRedis.DB,password=ConfigRedis.PASSWORD,decode_responses=True)
     key = "qy_access_token"
     if r.exists(key):
         js_data = r.hgetall(key)
